@@ -1,0 +1,168 @@
+#include<iostream>
+#include<random>
+#include<string>
+#include<limits>
+using namespace std;
+ int z[10] = { 0 };
+ void rule() {
+     cout << "欢迎来到猜字游戏！" << endl;
+     cout<< "=== 游戏规则 ===" << endl;
+     cout<< "1. 计算机会让你自定义随机数" << endl;
+     cout<< "2. 你需要猜测这个数字是多少" << endl;
+     cout<< "3. 计算机会提示你的猜测是太高还是太低" << endl;
+     cout<< "4. 猜中后游戏结束，统计猜测次数" << endl;
+     cout<< "5. 可以选择继续游戏或退出" << endl;
+     cout<< "=================\n" << endl;
+ }
+
+int game() {
+        int a,m= 0;
+        cout << "请输入你想要的范围的最大值" << endl;
+        cout << "最大值：";
+        while (!(cin >> a)) {
+            cout << "输入错误，请输入数字" << endl;
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        }
+        cout << "\n";
+
+        cout << "请输入你想要的范围的最小值" << endl;
+        cout << "最小值：";
+        while (!(cin >> m)) {
+            cout << "输入错误，请输入数字" << endl;
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        }
+        cout << "\n";
+                            
+        random_device rd;
+        mt19937 gen(rd());
+        uniform_int_distribution<> dis(m, a);
+        auto number = dis(gen);
+        int count = 0;
+            auto b = -1;
+            cout << "请输入一个整数" << endl;
+
+            while (b != number) {
+                cout << "你的答案：";
+                while (!(cin >> b)) {
+                    cout << "输入错误，请输入数字" << endl;
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                }
+
+                count++;
+
+                if (b == number) {
+                    cout << "\n恭喜你，猜对了,用了" << count << "次" << endl;
+
+                    if (count <= 2) {
+                        cout << "Smoking Sexy Style!!!" <<"\n"<< endl;
+                    }
+
+                    if (count <= 4 && count > 2) {
+                        cout << "Sick Style!!" <<"\n" << endl;
+                    }
+
+                    if (count <= 5 && count > 4) {
+                        cout << "Savage!!" << "\n" << endl;
+                    }
+
+                    if (count > 5) {
+                        cout << "Apocalyptic" <<"\n" << endl;
+                    }
+                }
+
+                if (b > number) {
+                    cout << "你猜的数偏大\n" << endl;
+                }
+
+                if (b < number) {
+                    cout << "你猜的数偏小\n" << endl;
+                }
+            }
+        return count;
+    }
+ 
+class player {
+public:
+    void set();
+    friend class the_charts;
+private:
+     int score=0;
+     int rank;
+    string name;
+};
+
+void player::set() {
+    cout << "请输入你的玩家姓名" << endl;
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cout << "姓名：";
+    getline(cin, name);
+    cout << "\n";
+    player::score = 100-2*game();
+}
+
+class the_charts {
+public:
+    void display(player&p);
+};
+
+void the_charts::display(player&p) {
+    if (p.score == 0) {
+        cout << "————————" << "暂无数据" << "————————" << endl;
+    }
+    if (p.score != 0) {
+        for (int i = 0; i < 10; i++) {
+            if (p.score > z[i])
+                p.rank = i + 1;
+            break;
+        }
+        cout << "——————————————" << "排行榜" << "——————————————" << endl;
+        cout << "\t名次\t姓名\t分数" << endl;
+        cout <<"\t" << p.rank << "\t" << p.name << "\t" << p.score << endl;
+    }
+}
+
+int main() {
+    int c = 0;
+    rule();
+    cout<<"————————————" << "输入下列选项开始游戏" <<"————————————" << endl;
+    cout <<"————————————" << "1：开始游戏" <<"————————————" << endl;
+    cout <<"————————————" << "2：退出游戏"<<"————————————" << endl;
+    cout<<"————————————" << "3：排行榜" <<"————————————" << endl;
+    cout << "=================================================" << endl;
+    cout << "功能：";
+    while (!(cin >> c)) {
+        cout << "请正确输入" << endl;
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+    cout << "你选择了功能" << c <<"\n" << endl;
+    switch (c)
+    {
+    case 1: {
+        int y = 1;
+        while (y==1) {
+            player p;
+            p.set();
+            the_charts b;
+            b.display(p);
+            cout << "你想再玩一次吗，是的话请按1，否则按任意键来退出" << endl;
+            cin >> y;
+        }
+        break;
+    }
+    case 2: {
+        cout << "再见" << endl;
+        break;
+          }
+    case 3:{
+        player p;
+        the_charts b;
+        b.display(p);
+          }
+    }
+    return 0;
+}
