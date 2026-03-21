@@ -1,0 +1,6 @@
+def new_index(element,a_list):
+    i=0
+    while i<len(a_list):
+        if list[i]==element:
+            print(i)
+            i+=1
